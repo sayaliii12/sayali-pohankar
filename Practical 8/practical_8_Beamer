@@ -1,0 +1,182 @@
+ \documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\title[Interfacing Human Brains]{Interfacing Human Brains: What Could Go Wrong?}
+\subtitle{Privacy and data-protection threats of Brain-Computer Interfaces}
+\author[Sayali Pohankar]{Sayali Pohankar}
+\institute[SIT Nagpur]{Symbiosis University, SIT Nagpur}
+\date{October 2026}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Introduction}
+\begin{itemize}
+\item This paper belongs to the field of \textbf{neurotechnology privacy}: Brain-Computer Interfaces (BCIs) connect the human brain directly to digital systems.
+\item \textbf{Problem:} BCIs are spreading fast, but privacy and data-protection concerns have received little attention.
+\item \textbf{Key asset:} neurodata, among the most sensitive personal information, can hint at mental state, emotions and intentions.
+\item \textbf{Approach:} a systematic threat model covering the whole neurodata lifecycle, from acquisition to deletion.
+\item \textbf{Goal:} practical safeguards based on existing data-protection frameworks, and the gaps that remain.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Background and Motivation}
+\begin{itemize}
+\item BCIs now let the brain communicate directly with devices and even with other brains.
+\item They are moving into healthcare, workplaces, education, entertainment, marketing and safety.
+\item \textbf{Neurodata} is a distinct data category derived from the structure, activity and function of the brain.
+\item Unlike ordinary personal data, it is tied to mental processes, raising questions of \textbf{mental privacy, cognitive liberty and mental integrity}.
+\item Neural signals can be gathered, decoded, interpreted and potentially altered in real time, so thoughts and feelings may be open to scrutiny and manipulation.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Contributions of the Paper}
+\begin{enumerate}
+\item An analysis of BCI application domains to understand the neurodata lifecycle and its data-protection implications.
+\item A systematic threat model for privacy and data-protection threats specific to BCIs.
+\item A discussion of the model with recommendations, safeguards and open gaps.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Literature Review: Legal and Ethical Framework}
+\begin{itemize}
+\item Neurodata is personal data, so the \textbf{GDPR} and \textbf{Convention 108} apply whatever the technology.
+\item \textbf{Ethical concerns:}
+ \begin{itemize}
+ \item Autonomy and agency
+ \item Discrimination and bias (neurodiscrimination)
+ \item Societal impact on identity, consciousness and dignity
+ \end{itemize}
+\item \textbf{Neurorights:} mental privacy, personal identity, free will, equal access to mental augmentation, protection from algorithmic bias.
+\item Debate: some argue existing rights already protect (EU Charter Arts.\ 3, 7, 8, 10); the Council of Europe suggests multi-level governance built on existing rights.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Literature Review: Privacy in BCIs}
+\begin{itemize}
+\item BCIs process signals such as EEG, which may reveal health or mental information.
+\item No established privacy standards exist; only a few works address BCI security and privacy.
+\item \textbf{Offensive view:} analysis of attacks on BCI systems.
+\item \textbf{Defensive proposals:}
+ \begin{itemize}
+ \item Privacy-by-design and systems-engineering frameworks
+ \item Secure multiparty computation and data perturbation
+ \item Federated learning (keeps data on the device)
+ \item Privacy-preserving GANs and deep compression learning
+ \item Transfer learning and source-free domain adaptation
+ \end{itemize}
+\item Studies of public attitudes towards brain data show the societal context.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Literature Review: Privacy Threat Modelling}
+\begin{itemize}
+\item Threat modelling identifies, analyses and communicates threats and countermeasures while protecting valuable assets.
+\item Privacy threat modelling targets risks of collecting, storing, using, sharing, combining and deleting personal data.
+\item \textbf{LINDDUN} (follows STRIDE) asks four questions:
+ \begin{enumerate}
+ \item What are we building?
+ \item What can go wrong?
+ \item What are we going to do about it?
+ \item Did we do a good job?
+ \end{enumerate}
+\item LINDDUN has been used for BCIs but does not always map onto data-protection principles.
+\item \textbf{LIINE4DU} focuses on rights, freedoms and GDPR compliance.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Key Privacy and Ethical Concerns}
+\centering
+\begin{tabular}{p{2.6cm}p{7.5cm}}
+\hline
+\textbf{Issue} & \textbf{Main concern}\\
+\hline
+Privacy & Neurodata can reveal mental and personal information.\\
+Security & Unauthorized access and cyberattacks.\\
+Data misuse & Limited understanding and control over collected neurodata.\\
+Autonomy & Neurotechnology may influence thoughts, feelings and decisions.\\
+Ethical concerns & Identity, discrimination, free will and human dignity.\\
+\hline
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Method: Mathematical View of Privacy Risk}
+\textbf{Neurodata lifecycle:}
+\[
+D_{raw} \rightarrow D_{processed} \rightarrow D_{interpreted} \rightarrow D_{used}
+\]
+\begin{itemize}
+\item $D_{raw}$: raw neurodata collected from the brain
+\item $D_{processed}$: processed neurodata
+\item $D_{interpreted}$: information or predictions derived from it
+\item $D_{used}$: final application or use of the output
+\end{itemize}
+\textbf{Risk of a single threat:} $R = P \times I$ \quad ($P$ likelihood, $I$ impact)
+
+\textbf{Total risk:} $R_{total} = \sum_{i=1}^{n} P_i I_i$
+\end{frame}
+
+\begin{frame}{Method: Data Flow of a BCI System}
+\centering
+\begin{tikzpicture}[node distance=1.0cm, every node/.style={font=\scriptsize},
+ box/.style={draw, rounded corners, minimum width=1.5cm, minimum height=0.9cm, align=center},
+ ent/.style={draw, minimum width=1.5cm, minimum height=0.7cm, align=center, fill=gray!15},
+ ->, >=Stealth]
+\node[ent] (E1) {E1\\Data subject};
+\node[box, right=of E1] (P0) {P0\\Collection};
+\node[box, right=of P0] (P1) {P1\\Processing};
+\node[box, right=of P1] (P2) {P2\\Output};
+\node[box, right=of P2] (P3) {P3\\Use};
+\node[ent, above=0.8cm of P1] (E2) {E2/E3\\BCI, cloud, AI};
+\node[ent, above=0.8cm of P3] (E4) {E4\\External users};
+\draw (E1) -- (P0);
+\draw (P0) -- (P1) node[midway, below] {DF1};
+\draw (P1) -- (P2);
+\draw (P2) -- (P3) node[midway, below] {DF3};
+\draw[<->] (P1) -- (E2);
+\draw (P3) -- (E4);
+\node[below=0.9cm of P1] (S) {Storage points S1--S3 (local or remote)};
+\draw[dashed, ->] (P0) -- (S);
+\draw[dashed, ->] (P1) -- (S);
+\draw[dashed, ->] (P2) -- (S);
+\end{tikzpicture}
+
+\vspace{0.3cm}
+\small Each element is examined for threats to the rights and freedoms of the data subject.
+\end{frame}
+
+
+
+\begin{frame}{Conclusion and Recommendations}
+\begin{itemize}
+\item The rise of BCIs brings urgent privacy and data-protection issues.
+\item A multi-faceted approach is needed:
+ \begin{itemize}
+ \item Update legal frameworks (data-protection, consumer or market law, or dedicated neurotechnology legislation)
+ \item Concrete organisational and technical measures based on data protection by design and by default
+ \item Continued research to support evidence-based safeguards
+ \end{itemize}
+\item \textbf{Future work:}
+ \begin{itemize}
+ \item Brain-to-Brain (BtB) interfaces with bidirectional information flow
+ \item Biosensors such as eye tracking, voice analysis or skin conductance that can still infer sensitive mental data
+ \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Thank You}
+\centering
+\Huge Thank you!
+
+\vspace{0.5cm}
+
+\end{frame}
+
+\end{document}

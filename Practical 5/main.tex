@@ -1,0 +1,379 @@
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{hyperref}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+
+\begin{document}
+
+\title{Interfacing Human Brains: What Could Go Wrong?}
+\titlerunning{Interfacing Human Brains: What Could Go Wrong?}
+
+\author{Sayali Pohankar\inst{1} \and
+Bhoomika G\inst{2,3} \and
+Sanvi Kshirsagar\inst{3}}
+\authorrunning{S. Pohankar et al.}
+
+\institute{Symbiosis University, SIT Nagpur 440032, India\\
+\email{sayali.pohankar@example.com} \and
+Symbiosis University, SIT Nagpur 440032, India\\
+\email{bhoomika@example.com} \and
+Symbiosis University, SIT Nagpur 440032, India\\
+\email{sanvi@example.com}}
+
+\maketitle
+
+\begin{abstract}
+Brain-Computer Interfaces (BCIs) connect the human brain directly to digital
+systems, and their rapid spread raises privacy and data-protection concerns that
+have received little attention so far. The signals they record, known as
+neurodata, are among the most sensitive personal information that exists,
+because they can hint at a person's mental state, emotions and intentions. This
+paper examines the possible negative consequences of BCI use across the whole
+neurodata lifecycle, from acquisition to deletion. We highlight the risks that
+are specific to neurodata: people struggle to understand or control what is
+collected, the data can be linked back to individuals, and inner states such as
+thoughts and feelings can be decoded and even influenced. As BCIs enter
+healthcare, workplaces, education, entertainment, marketing and safety
+applications, a clear picture of these threats becomes essential. We propose a
+systematic threat model built to expose privacy and data-protection threats
+unique to BCIs, discuss what it reveals, and suggest practical safeguards based
+on existing data-protection frameworks while pointing out the gaps that remain.
+Our analysis is intended for researchers, providers, policymakers and the
+public.
+
+\keywords{Brain Computer Interface \and Neurotechnology \and Neurodata \and
+Data protection \and Privacy risk management \and Threat model}
+\end{abstract}
+
+%------------------------------------------------------------------
+\section{Introduction}
+
+Human-computer interaction is changing quickly. Neurotechnologies and
+Brain-Computer Interfaces (BCIs) now let the brain communicate directly with
+devices~\cite{r22} and even with other brains~\cite{r23,r25}. Advances in
+cognitive science and engineering have carried these tools into healthcare, the
+workplace, education, entertainment, marketing and safety. Alongside their
+benefits come new risks, particularly for privacy and data
+protection~\cite{r32,r34}.
+
+The information these systems handle is called neurodata: a distinct category of
+data derived from the structure, activity and function of the brain~\cite{r24}.
+It can expose a person's cognitive state, emotions, intentions and
+predispositions. Unlike ordinary personal data, it is tied directly to mental
+processes, which raises questions of mental privacy, cognitive liberty and
+mental integrity. Because neural signals can be gathered, decoded, interpreted
+and potentially altered in real time, people's thoughts and feelings may become
+open to outside scrutiny and manipulation~\cite{r16}. This sensitivity makes it
+necessary to identify early how such processing affects the rights and freedoms
+of data subjects.
+
+This paper contributes to that discussion with three main contributions: (1) an
+analysis of BCI application domains to understand the neurodata lifecycle and
+its data-protection implications; (2) a systematic threat model for privacy and
+data-protection threats specific to BCIs; and (3) a discussion of the model with
+recommendations, safeguards and open gaps. Section~2 reviews legal, ethical and
+technical background. Section~3 gives a simple mathematical view of the
+lifecycle and of privacy risk. Section~4 presents the data flow underlying our
+threat model, which follows the LIINE4DU methodology, and Section~5 concludes.
+
+%------------------------------------------------------------------
+\section{Related Work and Motivation}
+
+\subsection{The Legal and Ethical Framework}
+
+Neurodata is personal data, since it relates to an identified or identifiable
+person. Frameworks such as the General Data Protection Regulation (GDPR) and
+Convention 108 therefore apply whatever technology is used~\cite{r31}, and all
+of their principles must be respected when neurodata is processed. Beyond the
+law, several ethical considerations arise~\cite{r5,r6,r9,r32}. The first is
+autonomy and agency, because neurotechnology could shape a person's thoughts,
+feelings and decisions. The second is discrimination and bias: biased algorithms
+could produce unfair outcomes based on neurodata and create new forms of
+neurodiscrimination. The third is societal impact, including possible shifts in
+how we understand identity, consciousness and dignity.
+
+These challenges have led to the idea of neurorights~\cite{r11,r33}: mental
+privacy, personal identity, free will, equal access to mental augmentation, and
+protection from algorithmic bias. Whether new rights are really needed remains
+debated. Some argue that existing rights, such as privacy (Arts.~7 and~8 of the
+EU Charter of Fundamental Rights), freedom of thought (Art.~10) and physical and
+mental integrity (Art.~3), already offer protection, and the Council of Europe
+has suggested that a multi-level governance approach built on existing rights
+may be more productive~\cite{r12}.
+
+\subsection{Privacy in Brain-Computer Interfaces}
+
+BCIs process signals such as electroencephalograms (EEG), which may reveal
+health or mental information. No established privacy standards exist, so
+research on security and privacy-preserving methods is needed. Only a few works
+address BCI security~\cite{r4,r17} and privacy~\cite{r29}. Some take an
+offensive view and analyse attacks on BCI systems~\cite{r13,r19,r20}; defensive
+proposals include privacy-by-design and systems-engineering
+frameworks~\cite{r15}. Secure multiparty computation and data perturbation have
+been proposed to make EEG data identity-unlearnable while keeping the BCI
+functional~\cite{r2,r20,r21}. Federated learning keeps data on the originating
+device and is feasible for motor-imagery tasks~\cite{r8}. Privacy-preserving
+generative adversarial networks~\cite{r7} and deep compression
+learning~\cite{r18} reduce communication cost and guard against reconstruction
+attacks, while transfer learning~\cite{r26} and source-free domain
+adaptation~\cite{r28} have also been explored. Studies of public attitudes
+towards brain data~\cite{r10,r14} show the wider societal context that
+motivates these technical measures.
+
+\subsection{Privacy Threat Modelling}
+
+Threat modelling is a methodical way of identifying, analysing and communicating
+threats and their countermeasures while protecting valuable
+assets~\cite{r30}. Conventional approaches focus on safety and security; privacy
+threat modelling targets the risks of collecting, storing, using, sharing,
+combining and deleting personal data. The most widely used privacy-specific
+method is LINDDUN~\cite{r27}, which follows the principles of STRIDE and asks
+four questions: What are we building? What can go wrong? What are we going to do
+about it? Did we do a good job? LINDDUN has already been used for BCIs
+\cite{r15}, but it does not always map directly onto data-protection principles,
+which makes translating threats into compliance measures difficult. The
+LIINE4DU framework was proposed to focus on rights, freedoms and GDPR
+compliance using slightly different threat categories~\cite{r1,r3}.
+Table~\ref{tab:concerns} summarises the main concerns.
+
+\begin{table}[t]
+\caption{Key privacy and ethical concerns associated with Brain-Computer
+Interfaces}
+\label{tab:concerns}
+\centering
+\begin{tabular}{@{}p{0.2\textwidth}p{0.72\textwidth}@{}}
+\hline
+\textbf{Issue} & \textbf{Main concern} \\
+\hline
+Privacy & Neurodata can reveal mental and personal information. \\
+Security & BCI systems can be exposed to unauthorized access and cyberattacks. \\
+Data misuse & Individuals may have limited understanding and control over
+collected neurodata. \\
+Autonomy & Neurotechnology may influence thoughts, feelings and decisions. \\
+Ethical concerns & BCIs raise concerns about identity, discrimination, free will
+and human dignity. \\
+\hline
+\end{tabular}
+\end{table}
+
+%------------------------------------------------------------------
+\section{Mathematical Representation of Privacy Risk in BCIs}
+
+The neurodata processing lifecycle can be written as
+\begin{equation}
+D_{\mathrm{raw}} \rightarrow D_{\mathrm{processed}} \rightarrow
+D_{\mathrm{interpreted}} \rightarrow D_{\mathrm{used}}.
+\end{equation}
+Here, $D_{\mathrm{raw}}$ is the raw neurodata collected from the brain,
+$D_{\mathrm{processed}}$ is the processed neurodata, $D_{\mathrm{interpreted}}$
+is the information or predictions derived from it, and $D_{\mathrm{used}}$ is the
+final application or use of the output. The privacy risk of a single threat is
+\begin{equation}
+R = P \times I,
+\end{equation}
+where $R$ is the privacy risk, $P$ the likelihood of the threat and $I$ its
+potential impact. For several threats, the total risk is
+\begin{equation}
+R_{\mathrm{total}} = \sum_{i=1}^{n} P_i I_i,
+\end{equation}
+where $P_i$ and $I_i$ are the likelihood and impact of the $i$-th threat.
+
+%------------------------------------------------------------------
+\section{Data Flow and Threat Model}
+
+Our threat model starts from the data flow diagram in Fig.~\ref{fig:dfd}. The
+data subject (E1) uses a BCI, where collection and initial analysis happen (P0).
+Raw data (DF1) may be sent to the BCI provider (E2) or to other providers such as
+cloud or AI services (E3) for processing (P1). Interpretation and output
+generation (P2) produce knowledge or predictions (DF2) and instructions (DF3)
+for the controlled device or application (P3), and results may reach external
+users (E4). Data may be stored locally or remotely at three points (S1--S3), and
+each element is examined for threats to the rights and freedoms of the data
+subject.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=1.0cm,
+  box/.style={draw, rounded corners=2pt, minimum width=1.9cm,
+              minimum height=1.0cm, align=center, font=\small},
+  arr/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[box] (E1) {E1\\Data subject};
+\node[box, right=of E1] (P0) {P0\\Collection};
+\node[box, right=of P0] (P1) {P1\\Processing};
+\node[box, right=of P1] (P2) {P2\\Output};
+\node[box, right=of P2] (P3) {P3\\Use};
+\draw[arr] (E1) -- (P0);
+\draw[arr] (P0) -- (P1);
+\draw[arr] (P1) -- (P2);
+\draw[arr] (P2) -- (P3);
+\end{tikzpicture}
+\caption{Simplified data flow of a BCI system: from the data subject to the final
+use of neurodata.}
+\label{fig:dfd}
+\end{figure}
+
+%------------------------------------------------------------------
+\section{Conclusions}
+
+The rapid rise of BCIs and other neurotechnologies brings urgent privacy and
+data-protection issues. BCIs allow direct brain-to-digital communication and the
+collection of neural activity, information that is uniquely sensitive and may
+reveal thoughts, emotions and intentions, often unconsciously. As BCIs move
+beyond clinical use into healthcare, workplaces, education, entertainment,
+marketing and safety, neurodata processing will grow, creating risks not covered
+by current regulation or technical safeguards. This paper presented a systematic
+privacy threat model for BCIs, developed with the LIINE4DU methodology, which
+identifies threats across the lifecycle from acquisition to deletion.
+
+The analysis shows how hard it is to apply traditional data-protection concepts
+such as anonymity, accuracy and control to neurodata. Addressing the identified
+threats requires a multi-faceted approach: updating legal frameworks, through
+changes to data-protection, consumer or market law or through dedicated
+neurotechnology legislation, together with concrete organisational and technical
+measures based on data protection by design and by default. Continued research
+is essential to support evidence-based safeguards.
+
+Future work should widen the model in two directions: Brain-to-Brain (BtB)
+interfaces, which allow bidirectional information flow between brains, and
+biosensors that do not interface with the brain directly, such as eye tracking,
+voice analysis or skin conductance, but can still infer sensitive mental data.
+
+\begin{credits}
+\subsubsection{\discintname}
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work reported
+in this paper.
+\end{credits}
+
+%------------------------------------------------------------------
+\begin{thebibliography}{8}
+
+\bibitem{r1} AEPD: An introduction to LIINE4DU 1.0: A new privacy data
+protection threat modelling framework (2024).
+\url{https://www.aepd.es/guides/technical-note-introduction-to-liine4du-1-0.pdf}
+
+\bibitem{r2} Agarwal, A., et al.: Protecting privacy of users in brain-computer
+interface applications. IEEE Trans. Neural Syst. Rehabil. Eng. 27, 1546--1555
+(2019)
+
+\bibitem{r3} Beltr\'an, M., de Salvador, L.: Implications of age assurance on
+privacy and data protection: a systematic threat model. In: Privacy Technologies
+and Policy, LNCS, vol. 14831, pp. 1--22. Springer (2024)
+
+\bibitem{r4} Bernal, S.L., et al.: Security in brain-computer interfaces. ACM
+Comput. Surv. 54, 1--35 (2019)
+
+\bibitem{r5} Brown, C.M.L.: Neurorights, mental privacy, and mind reading.
+Neuroethics 17(2), 34 (2024)
+
+\bibitem{r6} Collins, B., Klein, E.: Invasive neurotechnology: a study of the
+concept of invasiveness in neuroethics. Neuroethics 16(1), 11 (2023)
+
+\bibitem{r7} Debie, E.S., Moustafa, N., Whitty, M.: A privacy-preserving
+generative adversarial network method for securing EEG brain signals. In: IJCNN,
+pp. 1--8 (2020)
+
+\bibitem{r8} Floreani, E.D., Chau, T.: Towards privacy preserving BCIs: profiling
+the feasibility of federated learning for motor imagery brain-computer
+interfaces. In: IEEE SMC, pp. 3067--3072 (2023)
+
+\bibitem{r9} Goering, S., Brown, T., Klein, E.: Neurotechnology ethics and
+relational agency. Philos. Compass 16(4), e12734 (2021)
+
+\bibitem{r10} Huang, S., et al.: US public perceptions of the sensitivity of
+brain data. J. Law Biosci. 11(1), lsad032 (2024)
+
+\bibitem{r11} Ienca, M.: On neurorights. Front. Hum. Neurosci. 15, 701258 (2021)
+
+\bibitem{r12} Ienca, M.: Common human rights challenges raised by different
+applications of neurotechnologies in the biomedical fields. Council of Europe
+(2024)
+
+\bibitem{r13} Jiang, X., Zhang, X., Wu, D.: Active learning for black-box
+adversarial attacks in EEG-based brain-computer interfaces. In: IEEE SSCI,
+pp. 361--368 (2019)
+
+\bibitem{r14} Kablo, E., Arias-Cabarcos, P.: Privacy in the age of
+neurotechnology: investigating public attitudes towards brain data collection
+and use. In: ACM CCS, pp. 225--238 (2023)
+
+\bibitem{r15} Kapitonova, M., Kellmeyer, P., Vogt, S., Ball, T.: A framework for
+preserving privacy and cybersecurity in brain-computer interfacing applications.
+arXiv (2022)
+
+\bibitem{r16} Landau, O., Cohen, A., Gordon, S., Nissim, N.: Mind your privacy:
+privacy leakage through BCI applications using machine learning methods.
+Knowl.-Based Syst. 198, 105932 (2020)
+
+\bibitem{r17} Landau, O., Puzis, R., Nissim, N.: Mind your mind. ACM Comput.
+Surv. 53, 1--38 (2020)
+
+\bibitem{r18} Li, H., et al.: Privacy computing using deep compression learning
+techniques for neural decoding. Smart Health (2021)
+
+\bibitem{r19} Martinovic, I., et al.: On the feasibility of side-channel attacks
+with brain-computer interfaces. In: USENIX Security, pp. 143--158 (2012)
+
+\bibitem{r20} Meng, L., et al.: EEG-based brain-computer interfaces are
+vulnerable to backdoor attacks. IEEE Trans. Neural Syst. Rehabil. Eng. 31,
+2224--2234 (2023)
+
+\bibitem{r21} Meng, L., Jiang, X., Jia, T., Wu, D.: Protecting multiple types of
+privacy simultaneously in EEG-based brain-computer interfaces. In: IEEE SMC,
+pp. 2894--2899 (2024)
+
+\bibitem{r22} Mridha, M., et al.: Brain-computer interface: advancement and
+challenges. Sensors 21 (2021)
+
+\bibitem{r23} Nam, C.S., et al.: Direct communication between brains: a
+systematic PRISMA review of brain-to-brain interface. Front. Neurorobot. 15,
+656943 (2021)
+
+\bibitem{r24} Naufel, S.N., Klein, E.: Brain-computer interface (BCI) researcher
+perspectives on neural data ownership and privacy. J. Neural Eng. 17 (2019)
+
+\bibitem{r25} Vakilipour, P., Fekrvand, S.: Brain-to-brain interface technology:
+a brief history, current state, and future goals. Int. J. Dev. Neurosci. 84(5),
+351--367 (2024)
+
+\bibitem{r26} Wu, D.: Accurate, secure and privacy-preserving brain-computer
+interfaces: keynote address. In: IEEE/ACIS ICIS, p. 1 (2023)
+
+\bibitem{r27} Wuyts, K., Joosen, W.: LINDDUN privacy threat modeling: a
+tutorial. CW Reports (2015)
+
+\bibitem{r28} Xia, K., et al.: Privacy-preserving domain adaptation for motor
+imagery-based brain-computer interfaces. IEEE Trans. Biomed. Eng. 69,
+3365--3376 (2022)
+
+\bibitem{r29} Xia, K., et al.: Privacy-preserving brain-computer interfaces: a
+systematic review. IEEE Trans. Comput. Soc. Syst. 10, 2312--2324 (2023)
+
+\bibitem{r30} Xiong, W., Lagerstr\"om, R.: Threat modeling -- a systematic
+literature review. Comput. Secur. 84, 53--69 (2019)
+
+\bibitem{r31} Yilmaz, S.S., Seval, H.D.: Mind over matter: examining the
+implications of machine brain interfaces on privacy and data protection under
+the GDPR. Eur. J. Priv. Law Technol. (2022)
+
+\bibitem{r32} Yue, C.: Privacy and ethical concerns of brain-computer
+interfaces. In: IEEE MetaCom, pp. 134--138 (2023)
+
+\bibitem{r33} Yuste, R., Genser, J., Herrmann, S.: It's time for neuro-rights.
+Horizons 18, 154--164 (2021)
+
+\bibitem{r34} Zhang, T.K.: Perspective and boundary exploration of privacy
+transfer dilemma in brain-computer interface-dimension based on ethical matrix.
+Philosophies (2024)
+
+\end{thebibliography}
+
+\end{document}

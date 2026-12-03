@@ -1,0 +1,170 @@
+\documentclass{beamer}
+
+% NOTE: replace the theme lines below with the ones from your original file if they differ
+\usetheme{Berlin}
+\usecolortheme{seahorse}
+
+\title[Hidden diversity: deep divergence, phylogenetics, and new insights into species delimitation]{Hidden diversity: deep divergence, phylogenetics, and new insights into species delimitation and cryptic species}
+\author{Sayali Pohankar}
+\date{October 2026}
+
+\begin{document}
+
+\frame{\titlepage}
+
+% ---------------------------------------------------------------
+\begin{frame}{Introduction}
+\begin{itemize}
+  \item This paper belongs to the field of \textbf{hidden diversity}: cryptic species that are overlooked because they look alike.
+  \item \textbf{Problem:} Biodiversity is heavily underestimated. Unrecognised taxa are not protected, which leads to further biodiversity loss.
+  \item \textbf{Case study:} the cyprinid freshwater fish \textit{Garra barreimiae} from Northern Oman (Hajar mountains).
+  \item \textbf{Method:} an integrative approach combining mitochondrial DNA, nuclear microsatellites, morphology, abundance and distribution.
+  \item \textbf{Key finding:} distinct genetic groups with rare gene flow but no clear morphological traits, so they are treated as cryptic species.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Background and Motivation}
+\begin{itemize}
+  \item Phylogeographic studies reveal a taxon's historic background, genetic variation, distribution and limits.
+  \item Main causes of biodiversity loss: habitat destruction, pollution and climate change. Missing information on hidden species diversity adds to the loss.
+  \item DNA-based techniques showed that biodiversity was grossly underestimated (Adams et al., 2014).
+  \item Example: the Australian fish \textit{Galaxias olidus} showed much higher diversity than assumed once molecular methods were used.
+  \item The Middle East was an important biogeographic interchange area, so its species richness is probably higher than currently known.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Literature Review}
+Cryptic species---morphologically indistinguishable or poorly differentiated lineages that represent distinct evolutionary trajectories---are uncovered through molecular phylogenetics, coalescent-based species delimitation and integrative taxonomy.
+\begin{itemize}
+  \item \textbf{Cryptic vs.\ Sibling Species:} cryptic species share a superficial morphological resemblance despite significant genetic or ecological divergence, whereas sibling species often imply a closer common ancestor.
+  \item \textbf{Deep Divergence:} molecular clocks and phylogenomic trees trace these splits back millions of years, so morphological stasis can mask ancient evolutionary independence.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Literature Review (continued)}
+\begin{itemize}
+  \item \textbf{Mitochondrial--Nuclear Discordance:} incomplete lineage sorting, introgressive hybridization or sex-biased dispersal can make single-locus markers (e.g.\ COI barcodes) conflict with nuclear data, so multi-marker validation is needed.
+  \item \textbf{DNA Barcoding \& eDNA:} rapidly screens many specimens or environmental samples to flag Molecular Operational Taxonomic Units (MOTUs).
+  \item \textbf{Coalescent / Tree-Based Models:} PTP, bPTP, mPTP and GMYC distinguish branching patterns of single-locus trees to propose species boundaries.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Study Organism and Area}
+\begin{itemize}
+  \item \textit{Garra barreimiae} is abundant throughout the Hajar mountains (Northern Oman and the UAE).
+  \item It lives in all kinds of water bodies, including artificial drainage systems (\textit{aflaj}).
+  \item The landscape has ridges up to 3,000 m asl and many wadis (ephemeral riverbeds). The climate is hot and arid, with irregular but sometimes massive flash floods.
+  \item Habitats are highly structured, so populations are presumably quite isolated.
+  \item Earlier work (Kruckenhauser et al., 2011) found unexpectedly high mitochondrial diversity, including a troglomorphic cave population (Al Hoota cave).
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Method Approach to Solve the Problem}
+The approach relies on \textbf{integrative taxonomy}. Because cryptic species are morphologically similar, traditional classification fails. Modern approaches combine high-resolution genomics, multi-locus phylogenetics and coalescent models with subtle phenotypic or ecological data.
+\begin{enumerate}
+  \item \textbf{Sampling / field collection:} individuals across wide geographic, altitudinal or ecological gradients to capture hidden population structure.
+  \item \textbf{Multi-locus sequencing:} fast-evolving mitochondrial genes (recent divergence) plus conserved nuclear markers (long-term reproductive isolation).
+  \item \textbf{Phylogenetic reconstruction:} maximum likelihood or Bayesian inference to build robust evolutionary trees.
+  \item \textbf{Species delimitation:} coalescent models and integration with morphology and ecology.
+\end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Materials: Sampling and Markers}
+\begin{itemize}
+  \item \textbf{56 sampling sites} across the whole distribution area in Oman. Fish were netted, anaesthetised with clove oil and fixed in 80\% ethanol.
+  \item \textbf{632 specimens} in total: \textit{G.\ barreimiae}, \textit{G.\ gallagheri}, \textit{G.\ rufa}, \textit{G.\ sahilia}. Outgroup: \textit{Phreatichthys andruzzii}.
+  \item 297 individuals of \textit{G.\ barreimiae} were analysed especially for this study. Samples are stored at the Natural History Museum Vienna.
+  \item \textbf{Microsatellites:} 524 individuals. \textbf{Control region (CR):} 500 individuals.
+  \item \textbf{Cytb and COI} were additionally analysed in 47 individuals.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Methods: Population Structure Analysis}
+\begin{itemize}
+  \item \textbf{STRUCTURE v2.3:} admixture model, K = 1 to 7 on the full data set, 20 iterations per K, burn-in 100,000, then 500,000 MCMC repeats.
+  \item Repeated on subsets for each mitochondrial clade (Central, gallagheri, East, North, West).
+  \item \textbf{STRUCTURE HARVESTER} to choose the best K, and \textbf{CLUMPAK} to summarise and plot results.
+  \item \textbf{DAPC} (R package \textit{adegenet}) on the complete data set.
+  \item \textbf{SAMOVA v2} on the CR-long alignment, testing K = 3 to 9 with 10 simulated annealing runs, to find maximally differentiated groups.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Results: Mitochondrial DNA Variation}
+\begin{itemize}
+  \item Alignment lengths after trimming: \textbf{COI 859 bp}, \textbf{Cytb 1,109 bp}, \textbf{CR 818 bp}. CR-long 765 positions, CR-short 382 positions.
+  \item The concatenated mt alignment had 47 sequences and 2,739 bp.
+  \item BI and ML trees gave the same topology with \textbf{five distinct, geographically separated clades}: Central, East, North, West and \textit{gallagheri}.
+  \item Central, East and \textit{gallagheri} were highly supported. The relationship to the West and North clades remained unclear.
+  \item CR-long (314 individuals): \textbf{143 haplotypes}, maximum genetic distance about 13\%.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Results: Geographic Distribution of the Clades}
+\begin{itemize}
+  \item More than 50 sites allow each clade's range to be delimited quite precisely, which helps identify barriers to gene flow.
+  \item \textbf{Central clade:} most extensively sampled, on the Saiq Plateau. Microsatellites split it into western (C1) and eastern (C2) clusters, possibly because water drainage changes direction.
+  \item The high Al Hajar mountains (up to 3,000 m asl) act as a natural barrier for freshwater fish migration.
+  \item \textbf{East clade:} genetically the most homogeneous.
+  \item \textbf{North and West clades:} much higher genetic variation in both mt and nuclear data.
+  \item \textit{gallagheri}: the most geographically restricted clade (Wadi Bani Khalid, also found at Mudayrib).
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Results: Pairwise $F_{ST}$ between Clusters}
+\centering
+\begin{tabular}{llc}
+\hline
+\textbf{Clade} & \textbf{Clusters compared} & \textbf{$F_{ST}$} \\
+\hline
+Central & C2 vs C1 & 0.053 \\
+East    & C2 vs C1 & 0.069 \\
+North   & C2 vs C1 & 0.131 \\
+North   & C3 vs C1 & 0.176 \\
+North   & C3 vs C2 & 0.202 \\
+West    & C2 vs C1 & 0.167 \\
+West    & C3 vs C1 & 0.274 \\
+West    & C3 vs C2 & 0.366 \\
+\hline
+\end{tabular}
+
+\vspace{0.4cm}
+\small Based on 17 (Central), 18 (East), 13 (North) and 12 (West) microsatellite loci; all values highly significant. The West clade shows the strongest differentiation.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Discussion}
+\begin{itemize}
+  \item High genetic variation within a small geographic range: \textbf{five genetically distinct groups} from 632 individuals.
+  \item Strong correlation between genetic structure and geomorphology.
+  \item A ``cave subclade'' (Al Hoota cave, Hoti Pit) within the Central clade supports earlier findings.
+  \item The West clade is also the most diverging morphologically (Pichler et al., 2018), but overall \textbf{no clear morphological traits} separate the groups. Hence they are cryptic.
+  \item Gene flow between groups is rare. Within clusters, recent gene flow is likely via underground water connections or flash-flood connections.
+\end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{Conclusion and Conservation Implications}
+\begin{itemize}
+  \item Integrating mtDNA, microsatellites, morphology and distribution revealed hidden diversity in the \textit{Garra} complex of Northern Oman.
+  \item Fragmented distribution is a threat that is often underestimated, especially for cryptic taxa.
+  \item Undetected new species are not protected, so conservation action is urgently needed.
+  \item \textbf{Future work:} test whether the West clade's substructure is reflected in morphology, including specimens from Wadi Shawkah (UAE).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Thank You}
+\centering
+\Large Thank you!\\[0.5cm]
+
+\end{frame}
+
+\end{document}
